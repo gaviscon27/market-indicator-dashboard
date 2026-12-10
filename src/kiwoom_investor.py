@@ -135,6 +135,61 @@ def fetch_kiwoom_investor_row(
         return None
 
 
+KIWOOM_USER_AGENT = (
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+    "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36"
+)
+NAVER_KOSPI_TREND_URL = "https://m.stock.naver.com/api/index/KOSPI/trend"
+
+
+def fetch_naver_kospi_investor_row(
+    max_date: datetime | None = None,
+    url: str = NAVER_KOSPI_TREND_URL,
+) -> dict[str, Any] | None:
+    """
+    IP 제한이 없는 네이버 증권(Npay 증권) 공개 API에서 최신 영업일 코스피 주체별 순매수(억원)를 조회합니다.
+    GitHub Actions처럼 키움 고정 IP 등록이 어려운 클라우드 환경의 자동 폴백 소스로 사용됩니다.
+    """
+    try:
+        resp = requests.get(
+            url,
+            headers={"User-Agent": KIWOOM_USER_AGENT},
+            timeout=10,
+        )
+        if resp.status_code != 200:
+            print(f"⚠️ 네이버 증권 수급 조회 실패 (HTTP {resp.status_code})")
+            return None
+
+        data = resp.json()
+        bizdate = str(data.get("bizdate", "")).strip()
+        if len(bizdate) != 8 or not bizdate.isdigit():
+            print(f"⚠️ 네이버 증권 수급 응답에 유효한 bizdate 없음: {data}")
+            return None
+
+        dt_obj = datetime.strptime(bizdate, "%Y%m%d")
+        if max_date is not None and dt_obj.date() > max_date.date():
+            return None
+
+        f_val = to_int(data.get("foreignValue"))
+        o_val = to_int(data.get("institutionalValue"))
+        i_val = to_int(data.get("personalValue"))
+
+        if f_val == 0 and o_val == 0 and i_val == 0:
+            return None
+
+        return {
+            "date": dt_obj.strftime("%Y-%m-%d"),
+            "inds_nm": "종합(KOSPI)",
+            "foreign_net": f_val,
+            "inst_net": o_val,
+            "indiv_net": i_val,
+            "pension_net": 0,
+        }
+    except Exception as exc:
+        print(f"⚠️ 네이버 증권 수급 조회 예외: {exc}")
+        return None
+
+
 def save_investor_row_to_csv(row_dict: dict[str, Any], csv_path: Path = INVESTOR_CSV) -> None:
     csv_path.parent.mkdir(parents=True, exist_ok=True)
     new_df = pd.DataFrame([row_dict])
@@ -181,14 +236,20 @@ def resolve_investor_business_date(
     now: datetime,
     csv_path: Path = INVESTOR_CSV,
     skip_api: bool = False,
+    allow_public_fallback: bool = True,
 ) -> tuple[datetime, str, str]:
     """
-    코스피 순매수 기준 직전 영업일을 찾고, 가능하면 키움 API에서 최신 행을 누적합니다.
+    코스피 순매수 기준 직전 영업일을 찾고 최신 행을 CSV에 누적합니다.
+    조회 우선순위:
+      1) 키움 REST API (ka10051) — 등록 IP 로컬 환경
+      2) 네이버 증권 공개 API (m.stock.naver.com) — GitHub Actions 등 클라우드 환경 자동 폴백
+      3) 기존 누적 CSV 마지막 영업일 — 오프라인/장애 폴백
     반환: (기준 datetime, YYYY-MM-DD 문자열, 상태 메시지)
     """
     ref_naive = now.replace(tzinfo=None)
 
     if not skip_api:
+        # 1) 키움 REST API 우선 시도
         token = get_kiwoom_token()
         if token:
             for offset in range(0, 12):
@@ -200,10 +261,22 @@ def resolve_investor_business_date(
                 if row is not None:
                     save_investor_row_to_csv(row, csv_path=csv_path)
                     if offset > 0:
-                        msg = f"휴장/주말 감지 → 직전 영업일({row['date']}) 기준 반영"
+                        msg = f"휴장/주말 감지 → 키움 API 직전 영업일({row['date']}) 기준 반영"
                     else:
                         msg = f"키움 API 영업일({row['date']}) 수급 반영 완료"
                     return cand_dt, row["date"], msg
+
+        # 2) 네이버 증권 공개 API 자동 폴백 (IP 제한 없음)
+        if allow_public_fallback:
+            naver_row = fetch_naver_kospi_investor_row(max_date=ref_naive)
+            if naver_row is not None:
+                save_investor_row_to_csv(naver_row, csv_path=csv_path)
+                dt_obj = datetime.strptime(naver_row["date"], "%Y-%m-%d")
+                if dt_obj.date() < ref_naive.date():
+                    msg = f"휴장/주말 감지 → 네이버 증권 공개 API 직전 영업일({naver_row['date']}) 기준 반영"
+                else:
+                    msg = f"네이버 증권 공개 API 영업일({naver_row['date']}) 수급 자동 반영 완료"
+                return dt_obj, naver_row["date"], msg
 
     df = load_investor_df(csv_path)
     if not df.empty:

@@ -5,6 +5,8 @@ from pathlib import Path
 
 import pandas as pd
 
+from unittest.mock import MagicMock, patch
+
 from src.calendar_manager import (
     add_calendar_event,
     add_past_analysis,
@@ -12,7 +14,12 @@ from src.calendar_manager import (
     build_monthly_calendar_markdown,
 )
 from src.config import INDICATORS
-from src.kiwoom_investor import build_investor_payload, format_value_label, resolve_investor_business_date
+from src.kiwoom_investor import (
+    build_investor_payload,
+    fetch_naver_kospi_investor_row,
+    format_value_label,
+    resolve_investor_business_date,
+)
 from src.market_fetcher import analyze_indicator_df
 from src.obsidian_builder import (
     MEMO_MARKER,
@@ -135,3 +142,40 @@ def test_calendar_and_obsidian_memo_preservation(tmp_path: Path) -> None:
     updated = note_file.read_text(encoding="utf-8")
     assert "오늘 태블릿에서 적은 소중한 투자 메모!" in updated
     assert extract_preserved_memo(updated).startswith(MEMO_MARKER)
+
+
+def test_naver_public_investor_fallback(tmp_path: Path) -> None:
+    csv_path = tmp_path / "kospi_investor_daily.csv"
+    mock_resp = MagicMock()
+    mock_resp.status_code = 200
+    mock_resp.json.return_value = {
+        "bizdate": "20261211",
+        "personalValue": "-3,100",
+        "foreignValue": "+4,250",
+        "institutionalValue": "-1,150",
+    }
+
+    with patch("src.kiwoom_investor.requests.get", return_value=mock_resp):
+        row = fetch_naver_kospi_investor_row(max_date=datetime(2026, 12, 11, 17, 0))
+        assert row is not None
+        assert row["date"] == "2026-12-11"
+        assert row["foreign_net"] == 4250
+        assert row["inst_net"] == -1150
+        assert row["indiv_net"] == -3100
+
+    with (
+        patch("src.kiwoom_investor.get_kiwoom_token", return_value=None),
+        patch("src.kiwoom_investor.requests.get", return_value=mock_resp),
+    ):
+        ref_dt, date_str, msg = resolve_investor_business_date(
+            datetime(2026, 12, 12, 9, 0),  # Saturday -> previous Friday 12/11
+            csv_path=csv_path,
+            skip_api=False,
+        )
+        assert date_str == "2026-12-11"
+        assert ref_dt.strftime("%Y-%m-%d") == "2026-12-11"
+        assert "네이버 증권" in msg
+        saved = pd.read_csv(csv_path, encoding="utf-8-sig")
+        assert len(saved) == 1
+        assert int(saved.iloc[0]["foreign_net"]) == 4250
+
