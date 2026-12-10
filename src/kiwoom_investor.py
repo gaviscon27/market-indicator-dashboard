@@ -45,6 +45,7 @@ def get_kiwoom_token(
     base_url: str = KIWOOM_BASE_URL,
 ) -> str | None:
     if not app_key or not secret_key or "여기에_" in app_key:
+        print("ℹ️ KIWOOM_APP_KEY / KIWOOM_SECRET_KEY 미설정 → CSV 폴백 사용")
         return None
     try:
         resp = requests.post(
@@ -60,10 +61,17 @@ def get_kiwoom_token(
             timeout=10,
         )
         if resp.status_code != 200:
+            print(f"⚠️ 키움 토큰 발급 실패 (HTTP {resp.status_code}): {resp.text[:160]}")
             return None
         data = resp.json()
-        return data.get("token") or data.get("access_token")
-    except Exception:
+        token = data.get("token") or data.get("access_token")
+        if not token:
+            print(f"⚠️ 키움 토큰 응답에 token 없음: return_code={data.get('return_code')} msg={data.get('return_msg')}")
+            return None
+        print("✅ 키움 REST API 토큰 발급 성공")
+        return token
+    except Exception as exc:
+        print(f"⚠️ 키움 토큰 발급 예외: {exc}")
         return None
 
 
@@ -92,9 +100,13 @@ def fetch_kiwoom_investor_row(
             timeout=10,
         )
         if resp.status_code != 200:
+            print(f"⚠️ 키움 ka10051 조회 실패 ({dt_str}, HTTP {resp.status_code}): {resp.text[:160]}")
             return None
 
-        rows = resp.json().get("inds_netprps", [])
+        payload = resp.json()
+        rows = payload.get("inds_netprps", [])
+        if not rows and payload.get("return_msg"):
+            print(f"⚠️ 키움 ka10051 응답 ({dt_str}): code={payload.get('return_code')} msg={payload.get('return_msg')}")
         target = None
         for item in rows:
             if "KOSPI" in str(item.get("inds_nm", "")) or str(item.get("inds_cd", "")) == "001":
