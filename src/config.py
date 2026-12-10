@@ -5,14 +5,33 @@ import os
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
-try:
-    from dotenv import load_dotenv
-
-    load_dotenv()
-except Exception:
-    pass
-
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
+
+
+def _load_dotenv_file(env_path: Path) -> None:
+    """python-dotenv가 있으면 사용하고, 없어도 .env를 안전하게 로드합니다."""
+    try:
+        from dotenv import load_dotenv
+
+        load_dotenv(env_path)
+        return
+    except Exception:
+        pass
+
+    if not env_path.exists():
+        return
+    for raw_line in env_path.read_text(encoding="utf-8-sig").splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, val = line.split("=", 1)
+        key = key.strip()
+        val = val.strip().strip('"').strip("'")
+        if key and key not in os.environ:
+            os.environ[key] = val
+
+
+_load_dotenv_file(PROJECT_ROOT / ".env")
 DATA_DIR = PROJECT_ROOT / "data"
 HISTORY_DIR = DATA_DIR / "history"
 DOCS_DIR = PROJECT_ROOT / "docs"
