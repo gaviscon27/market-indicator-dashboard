@@ -836,6 +836,43 @@ html[data-theme="light"] .chip.active { color: #ffffff; }
   color: var(--accent);
 }
 
+.hyp-card {
+  background: var(--surface);
+  border: 1px solid color-mix(in srgb, var(--obsidian) 40%, var(--border));
+  border-left: 4px solid var(--obsidian);
+  border-radius: var(--radius);
+  padding: 15px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.hyp-status-pill {
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--obsidian-soft);
+  color: var(--text);
+}
+
+.hyp-status-pill.reviewed {
+  background: var(--kr-bg);
+  color: var(--kr);
+}
+
+.alert-banner {
+  background: var(--global-bg);
+  border: 1px solid color-mix(in srgb, var(--global) 45%, var(--border));
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  font-size: 0.86rem;
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
 /* Memo & Obsidian Hub */
 .memo-card,
 .obsidian-hub {

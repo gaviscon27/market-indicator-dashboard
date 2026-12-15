@@ -53,6 +53,10 @@ KIWOOM_BASE_URL = os.getenv("KIWOOM_BASE_URL", "https://api.kiwoom.com").strip()
 KIWOOM_TOKEN_PATH = "/oauth2/token"
 KIWOOM_SECT_PATH = "/api/dostk/sect"
 
+# Gemini AI 경제일정/사전가설 자동 복기 설정 (선택 · 미설정 시 기존 JSON 사용)
+GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
+GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash").strip()
+
 # GitHub Pages 공개 URL (GitHub Actions에서는 GITHUB_REPOSITORY 기반으로 자동 추론 가능)
 def resolve_public_base_url() -> str:
     explicit = os.getenv("PUBLIC_BASE_URL", "").strip().rstrip("/")

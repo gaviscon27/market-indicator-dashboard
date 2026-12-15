@@ -150,6 +150,30 @@ def build_month_calendar_payload(ref_dt: datetime, path: Path = CALENDAR_JSON) -
     ]
     analyses.sort(key=lambda x: x.get("date", ""), reverse=True)
 
+    # D-1 ~ D-2 사전 가설 작성 알림
+    upcoming_alerts = []
+    for ev in all_events:
+        try:
+            ev_dt = datetime.strptime(str(ev.get("date", "")), "%Y-%m-%d").date()
+            diff_days = (ev_dt - ref_dt.date()).days
+            if 1 <= diff_days <= 2:
+                upcoming_alerts.append(
+                    {
+                        "d_day": f"D-{diff_days}",
+                        "date": ev["date"],
+                        "title": ev["title"],
+                        "note": ev.get("note", ""),
+                    }
+                )
+        except Exception:
+            continue
+
+    # 사전 가설 & AI 점검·복기 (작성일이 기준일 이하인 항목)
+    hypotheses = [
+        h for h in data.get("hypotheses", []) if str(h.get("written_date", "")) <= today_key
+    ]
+    hypotheses.sort(key=lambda x: str(x.get("target_date", "")), reverse=True)
+
     return {
         "year": year,
         "month": month,
@@ -157,6 +181,8 @@ def build_month_calendar_payload(ref_dt: datetime, path: Path = CALENDAR_JSON) -
         "weeks": weeks,
         "month_events": month_events,
         "past_analyses": analyses,
+        "upcoming_alerts": upcoming_alerts,
+        "hypotheses": hypotheses,
     }
 
 
@@ -251,4 +277,41 @@ def build_past_analyses_markdown(cal_payload: dict[str, Any]) -> str:
                 ]
             )
         )
+    return "\n\n".join(blocks)
+
+
+def build_upcoming_alerts_markdown(cal_payload: dict[str, Any]) -> str:
+    alerts = cal_payload.get("upcoming_alerts", [])
+    if not alerts:
+        return ""
+    lines = [
+        f"> 🔔 **[{a['d_day']} 사전 가설 알림]** `{a['date']}` **{a['title']}** 예정! 발표 전에 아래 `[사전 가설]` 3줄을 먼저 적어두세요."
+        for a in alerts
+    ]
+    return "\n".join(lines)
+
+
+def build_hypotheses_markdown(cal_payload: dict[str, Any]) -> str:
+    hyps = cal_payload.get("hypotheses", [])
+    if not hyps:
+        return ""
+    blocks = []
+    for h in hyps:
+        badge = "✅ 복기 완료" if h.get("status") == "reviewed" else "⏳ 발표 대기 / 1차 점검"
+        lines = [
+            f"- **대상 지표 / 발표일:** {h.get('event_title', '')} / `{h.get('target_date', '')}` *(작성일: `{h.get('written_date', '')}` · {badge})*",
+            f"  - **예상 상회 시 시나리오:** {h.get('above_scenario') or '-'}",
+            f"  - **예상 하회 시 시나리오:** {h.get('below_scenario') or '-'}",
+        ]
+        if h.get("account_plan"):
+            lines.append(f"  - **핵심 세부항목 & 내 계좌 대응:** {h['account_plan']}")
+        if h.get("consensus"):
+            lines.append(f"  - **시장 컨센서스:** {h['consensus']}")
+        if h.get("actual_result"):
+            lines.append(f"  - **실제 발표 결과:** {h['actual_result']}")
+        if h.get("market_reaction"):
+            lines.append(f"  - **시장 반응:** {h['market_reaction']}")
+        if h.get("ai_feedback"):
+            lines.append(f"  - **🤖 AI 점검 · 복기:** {h['ai_feedback']}")
+        blocks.append("\n".join(lines))
     return "\n\n".join(blocks)

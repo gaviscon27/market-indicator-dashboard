@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 from typing import Any
 
+from src.calendar_ai import refresh_calendar_with_ai
 from src.calendar_manager import (
     add_calendar_event,
     add_past_analysis,
@@ -108,7 +109,8 @@ def run_daily_pipeline(
             print(f"  ⚠️ {spec.name} ({used_sym}): 데이터 조회 실패")
         indicator_records.append(record)
 
-    # 3. 월간 주요 경제일정 & 지나간 일정 결과 분석
+    # 3. 월간 주요 경제일정 & 지나간 일정 결과 분석 (GEMINI_API_KEY 설정 시 AI 자동 갱신)
+    refresh_calendar_with_ai(now_kst)
     calendar_payload = build_month_calendar_payload(ref_dt.replace(tzinfo=None))
 
     snapshot = {
@@ -177,6 +179,37 @@ def rebuild_web_from_history(target_date: str | None = None) -> None:
     print("✅ 히스토리 기반 웹 데이터 및 옵시디언 노트 재생성 완료")
 
 
+def sync_history_to_local_obsidian(
+    obsidian_path: str | None = None,
+    recent_days: int = 7,
+) -> list[Path]:
+    """
+    GitHub Actions가 생성·커밋해 둔 최근 N일치 data/history/*.json과 차트 이미지를
+    로컬 PC 옵시디언 볼트(지표노트)에 바로 반영합니다. (기존 ## 4. 주간 체크 & 내 메모 보존)
+    """
+    local_vault = obsidian_path or OBSIDIAN_VAULT_PATH
+    if not local_vault:
+        raise ValueError("OBSIDIAN_VAULT_PATH가 설정되지 않았습니다 (.env 또는 --obsidian-path 확인).")
+
+    target_dir = Path(local_vault)
+    HISTORY_DIR.mkdir(parents=True, exist_ok=True)
+    files = sorted(HISTORY_DIR.glob("????-??-??.json"))[-recent_days:]
+    synced: list[Path] = []
+    for fpath in files:
+        snap = json.loads(fpath.read_text(encoding="utf-8"))
+        date_str = snap["date"]
+        chart_src = DOCS_CHARTS_DIR / date_str
+        note = write_obsidian_note_preserving_memo(
+            snap,
+            target_dir=target_dir,
+            image_mode="wikilink",
+            copy_charts_from=chart_src if chart_src.exists() else None,
+        )
+        synced.append(note)
+        print(f"🟣 로컬 옵시디언 반영 완료: {note.name}")
+    return synced
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="시장 지표 · 코스피 수급 대시보드 파이프라인")
     sub = parser.add_subparsers(dest="command")
@@ -189,6 +222,10 @@ def main() -> None:
 
     p_build = sub.add_parser("build-web", help="기존 히스토리 JSON으로 웹 데이터/달력/노트 재생성")
     p_build.add_argument("--date", type=str, default=None, help="특정 날짜만 재생성")
+
+    p_sync = sub.add_parser("sync-obsidian", help="최근 GitHub 히스토리와 차트를 로컬 옵시디언 볼트에 바로 반영")
+    p_sync.add_argument("--obsidian-path", type=str, default=None, help="로컬 옵시디언 볼트 폴더 경로")
+    p_sync.add_argument("--recent-days", type=int, default=7, help="최근 며칠치 노트를 동기화할지 (기본 7)")
 
     p_ev = sub.add_parser("add-event", help="월간 주요 경제일정 추가")
     p_ev.add_argument("--date", required=True, help="일정 날짜 YYYY-MM-DD")
@@ -218,6 +255,11 @@ def main() -> None:
         )
     elif cmd == "build-web":
         rebuild_web_from_history(target_date=args.date)
+    elif cmd == "sync-obsidian":
+        sync_history_to_local_obsidian(
+            obsidian_path=args.obsidian_path,
+            recent_days=args.recent_days,
+        )
     elif cmd == "add-event":
         ev = add_calendar_event(
             date_str=args.date,

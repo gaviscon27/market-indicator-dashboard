@@ -4,7 +4,12 @@ from pathlib import Path
 import shutil
 from typing import Any
 
-from src.calendar_manager import build_monthly_calendar_markdown, build_past_analyses_markdown
+from src.calendar_manager import (
+    build_hypotheses_markdown,
+    build_monthly_calendar_markdown,
+    build_past_analyses_markdown,
+    build_upcoming_alerts_markdown,
+)
 
 MEMO_MARKER = "## 4. 주간 체크 & 내 메모"
 LEGACY_MARKERS = (
@@ -17,6 +22,15 @@ def default_memo_section() -> str:
     return f"""{MEMO_MARKER}
 - **주간 흐름 & 4주선 / 이벤트 체크:**
 - **내 메모 (태블릿/모바일에서 작성):**
+
+### 📝 [사전 가설] 발표 D-1 ~ D-2 작성
+- **대상 지표 / 발표일:**
+- **예상 상회 시 시나리오 (금리·미주·한주·ETF):**
+- **예상 하회 시 시나리오 (금리·미주·한주·ETF):**
+- **핵심 세부항목 & 내 계좌 대응:**
+
+### 🤖 [AI 점검 · 복기] 발표 후 자동 첨삭
+- *(발표 완료 후 파이프라인 실행 시 실제 결과·시장 반응·피드백이 자동으로 기록됩니다)*
 """
 
 
@@ -91,6 +105,8 @@ def build_obsidian_markdown(
 
     calendar_md = build_monthly_calendar_markdown(cal_payload)
     past_md = build_past_analyses_markdown(cal_payload)
+    hyp_md = build_hypotheses_markdown(cal_payload)
+    alert_md = build_upcoming_alerts_markdown(cal_payload)
     bottom = (memo_section or default_memo_section()).lstrip()
 
     frontmatter = f"""---
@@ -101,6 +117,13 @@ tags:
   - 코스피수급
 investor_date: {investor.get('business_date', date_str)}
 ---"""
+
+    extra_blocks = []
+    if hyp_md:
+        extra_blocks.append(f"### 📝 사전 가설 & 🤖 AI 점검 · 복기\n{hyp_md}")
+    if alert_md:
+        extra_blocks.append(alert_md)
+    extra_section = ("\n\n" + "\n\n".join(extra_blocks)) if extra_blocks else ""
 
     return f"""{frontmatter}
 
@@ -116,7 +139,7 @@ investor_date: {investor.get('business_date', date_str)}
 {calendar_md}
 
 ### 지나간 주요 일정 결과 분석
-{past_md}
+{past_md}{extra_section}
 
 {bottom.rstrip()}
 """

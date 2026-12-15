@@ -886,6 +886,54 @@
           )
           .join("")
       : `<div class="empty-state"><p>등록된 지나간 일정 결과 분석이 없습니다.</p></div>`;
+
+    // 사전 가설 & AI 점검 · 복기 렌더링
+    const hyps = cal.hypotheses || [];
+    const hypBlock = $("hypothesisBlock");
+    if (hyps.length) {
+      hypBlock.classList.remove("hidden");
+      $("hypothesisList").innerHTML = hyps
+        .map((h) => {
+          const isReviewed = h.status === "reviewed";
+          const statusLabel = isReviewed ? "✅ 발표 후 AI 복기 완료" : "⏳ 발표 대기 · 1차 점검";
+          return `
+            <article class="hyp-card">
+              <div class="analysis-head">
+                <div class="analysis-title">${escapeHtml(h.event_title)} (${escapeHtml(h.target_date)} 발표)</div>
+                <span class="hyp-status-pill ${isReviewed ? "reviewed" : ""}">${statusLabel} · 작성 ${escapeHtml(h.written_date)}</span>
+              </div>
+              <div class="analysis-row">
+                <strong>내 사전 가설 (예상 상회 시)</strong><br/>${renderInlineMd(h.above_scenario || "-")}
+              </div>
+              <div class="analysis-row">
+                <strong>내 사전 가설 (예상 하회 시)</strong><br/>${renderInlineMd(h.below_scenario || "-")}
+              </div>
+              ${h.consensus ? `<div class="analysis-row"><strong>시장 컨센서스</strong><br/>${renderInlineMd(h.consensus)}</div>` : ""}
+              ${h.actual_result ? `<div class="analysis-row"><strong>실제 발표 결과</strong><br/>${renderInlineMd(h.actual_result)}</div>` : ""}
+              ${h.market_reaction ? `<div class="analysis-row"><strong>시장 반응</strong><br/>${renderInlineMd(h.market_reaction)}</div>` : ""}
+              ${h.ai_feedback ? `<div class="analysis-row"><strong>🤖 AI 점검 · 복기</strong><br/>${renderInlineMd(h.ai_feedback)}</div>` : ""}
+            </article>
+          `;
+        })
+        .join("");
+    } else {
+      hypBlock.classList.add("hidden");
+    }
+
+    // D-1 ~ D-2 사전 가설 작성 알림
+    const alerts = cal.upcoming_alerts || [];
+    const alertBox = $("upcomingAlertBox");
+    if (alerts.length) {
+      alertBox.classList.remove("hidden");
+      alertBox.innerHTML = alerts
+        .map(
+          (a) =>
+            `<div>🔔 <strong>[${escapeHtml(a.d_day)} 사전 가설 알림]</strong> <code>${escapeHtml(a.date)}</code> <strong>${escapeHtml(a.title)}</strong> 예정! 발표 전에 아래 메모란에 <code>[사전 가설]</code>을 미리 적어두세요.</div>`
+        )
+        .join("");
+    } else {
+      alertBox.classList.add("hidden");
+    }
   }
 
   /* ---------------- Memo Persistence ---------------- */
@@ -993,6 +1041,25 @@
           .join("\n\n")
       : "- 등록된 지나간 일정 결과 분석이 없습니다.";
 
+    const hyps = snap.calendar?.hypotheses || [];
+    const hypMd = hyps.length
+      ? hyps
+          .map((h) => {
+            const badge = h.status === "reviewed" ? "✅ 복기 완료" : "⏳ 발표 대기 / 1차 점검";
+            const rows = [
+              `- **대상 지표 / 발표일:** ${h.event_title} / \`${h.target_date}\` *(작성일: \`${h.written_date}\` · ${badge})*`,
+              `  - **예상 상회 시 시나리오:** ${h.above_scenario || "-"}`,
+              `  - **예상 하회 시 시나리오:** ${h.below_scenario || "-"}`,
+            ];
+            if (h.consensus) rows.push(`  - **시장 컨센서스:** ${h.consensus}`);
+            if (h.actual_result) rows.push(`  - **실제 발표 결과:** ${h.actual_result}`);
+            if (h.market_reaction) rows.push(`  - **시장 반응:** ${h.market_reaction}`);
+            if (h.ai_feedback) rows.push(`  - **🤖 AI 점검 · 복기:** ${h.ai_feedback}`);
+            return rows.join("\n");
+          })
+          .join("\n\n")
+      : "";
+
     const parts = [
       `---`,
       `date: ${snap.date}`,
@@ -1020,10 +1087,14 @@
       ``,
       `### 지나간 주요 일정 결과 분석`,
       pastMd,
-      ``,
-      buildMemoMarkdownBlock(),
       ``
     );
+
+    if (hypMd) {
+      parts.push(`### 📝 사전 가설 & 🤖 AI 점검 · 복기`, hypMd, ``);
+    }
+
+    parts.push(buildMemoMarkdownBlock(), ``);
 
     return parts.join("\n");
   }
