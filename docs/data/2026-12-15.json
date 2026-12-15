@@ -1,6 +1,6 @@
 {
   "date": "2026-12-15",
-  "updated_at": "2026-12-15 12:39 KST",
+  "updated_at": "2026-12-15 14:40 KST",
   "lookback_days": 548,
   "investor": {
     "available": true,
@@ -8,27 +8,27 @@
     "lookback_days": 548,
     "status_note": "네이버 증권 공개 API 영업일(2026-12-15) 수급 자동 반영 완료",
     "foreign_ma4_signal": "4주선 하회 (약세)",
-    "summary_markdown": "- **Kospi주체별 순매수** (`2026-12-15`): 외인 `-1.8조원` (누적 `-184.0조원`) | 기관 `+957억원` | 개인 `+1.2조원`",
+    "summary_markdown": "- **Kospi주체별 순매수** (`2026-12-15`): 외인 `-2.5조원` (누적 `-184.7조원`) | 기관 `+780억원` | 개인 `+1.6조원`",
     "latest": {
-      "foreign": -17879.0,
+      "foreign": -24624.0,
       "foreign_prev": -9626.0,
-      "inst": 957.0,
-      "indiv": 12094.0,
+      "inst": 780.0,
+      "indiv": 16200.0,
       "pension": 0.0,
-      "foreign_label": "-1.8조원",
+      "foreign_label": "-2.5조원",
       "foreign_prev_label": "-9,626억원",
-      "inst_label": "+957억원",
-      "indiv_label": "+1.2조원",
+      "inst_label": "+780억원",
+      "indiv_label": "+1.6조원",
       "pension_label": "0억원"
     },
     "cumulative_18m": {
-      "foreign": -1840096.0,
-      "inst": 576098.0,
-      "indiv": 354685.0,
+      "foreign": -1846841.0,
+      "inst": 575921.0,
+      "indiv": 358791.0,
       "pension": 0.0,
-      "foreign_label": "-184.0조원",
+      "foreign_label": "-184.7조원",
       "inst_label": "+57.6조원",
-      "indiv_label": "+35.5조원",
+      "indiv_label": "+35.9조원",
       "pension_label": "0억원"
     },
     "weekly_series": [
@@ -709,11 +709,11 @@
       },
       {
         "date": "2026-12-18",
-        "foreign_week": -27505.0,
-        "foreign_cum": -1840096.0,
-        "foreign_ma4": -1801600.8,
-        "inst_cum": 576098.0,
-        "indiv_cum": 354685.0,
+        "foreign_week": -34250.0,
+        "foreign_cum": -1846841.0,
+        "foreign_ma4": -1803287.0,
+        "inst_cum": 575921.0,
+        "indiv_cum": 358791.0,
         "pension_cum": 0.0
       }
     ],
@@ -4422,11 +4422,11 @@
         },
         {
           "date": "2026-12-14",
-          "open": 23623.197,
-          "high": 23914.219,
-          "low": 23305.498,
+          "open": 23623.199,
+          "high": 23914.221,
+          "low": 23305.5,
           "close": 23308.75,
-          "volume": 7579645000.0,
+          "volume": 8671120000.0,
           "ma_short": 25306.917,
           "ma_long": 25806.695
         }
@@ -5659,7 +5659,7 @@
           "high": 7126.6,
           "low": 6983.69,
           "close": 6984.58,
-          "volume": 3395065000.0,
+          "volume": 5560250000.0,
           "ma_short": 7494.913,
           "ma_long": 7576.278
         }
@@ -5677,9 +5677,9 @@
       "unit": "pt",
       "available": true,
       "as_of": "2026-12-14",
-      "close": 2620.578,
+      "close": 2620.58,
       "prev_close": 2646.16,
-      "change": -25.582,
+      "change": -25.58,
       "change_pct": -0.97,
       "ma_pair": [
         50,
@@ -6888,11 +6888,11 @@
         },
         {
           "date": "2026-12-14",
-          "open": 2655.406,
-          "high": 2670.142,
+          "open": 2655.41,
+          "high": 2670.14,
           "low": 2620.43,
-          "close": 2620.578,
-          "volume": 0.0,
+          "close": 2620.58,
+          "volume": 5560250000.0,
           "ma_short": 2760.522,
           "ma_long": 2851.891
         }
@@ -6910,17 +6910,17 @@
       "unit": "원",
       "available": true,
       "as_of": "2026-12-15",
-      "close": 1337.88,
+      "close": 1339.87,
       "prev_close": 1323.32,
-      "change": 14.56,
-      "change_pct": 1.1,
+      "change": 16.55,
+      "change_pct": 1.25,
       "ma_pair": null,
       "ma_values": {},
       "trend_label": null,
       "high_52w": 1587.7,
       "low_52w": 1308.56,
-      "from_high_52w_pct": -15.73,
-      "summary_markdown": "- **원달러환율**: `1,337.88`",
+      "from_high_52w_pct": -15.61,
+      "summary_markdown": "- **원달러환율**: `1,339.87`",
       "chart_image": "charts/2026-12-15/2026-12-15_usdkrw_chart.png",
       "series": [
         {
@@ -7878,9 +7878,9 @@
         {
           "date": "2026-12-15",
           "open": 1324.13,
-          "high": 1337.88,
+          "high": 1340.48,
           "low": 1322.88,
-          "close": 1337.88,
+          "close": 1339.87,
           "volume": 0.0
         }
       ]
@@ -8884,17 +8884,17 @@
       "unit": "USD",
       "available": true,
       "as_of": "2026-12-15",
-      "close": 77.43,
+      "close": 78.01,
       "prev_close": 77.52,
-      "change": -0.09,
-      "change_pct": -0.12,
+      "change": 0.49,
+      "change_pct": 0.63,
       "ma_pair": null,
       "ma_values": {},
       "trend_label": null,
       "high_52w": 119.48,
       "low_52w": 54.98,
-      "from_high_52w_pct": -35.19,
-      "summary_markdown": "- **WTI 원유**: `77.43`",
+      "from_high_52w_pct": -34.71,
+      "summary_markdown": "- **WTI 원유**: `78.01`",
       "chart_image": "charts/2026-12-15/2026-12-15_wti_chart.png",
       "series": [
         {
@@ -9852,10 +9852,10 @@
         {
           "date": "2026-12-15",
           "open": 77.4,
-          "high": 77.7,
+          "high": 78.05,
           "low": 76.91,
-          "close": 77.43,
-          "volume": 8863.0
+          "close": 78.01,
+          "volume": 11645.0
         }
       ]
     }
