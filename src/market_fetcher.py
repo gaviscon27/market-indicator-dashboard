@@ -4,9 +4,116 @@ from datetime import datetime, timedelta
 from typing import Any
 
 import FinanceDataReader as fdr
+import numpy as np
 import pandas as pd
+import requests
 
 from src.config import CHART_TAIL_DAYS, IndicatorSpec, LOOKBACK_DAYS
+
+CNN_FEAR_GREED_URL = "https://production.dataviz.cnn.io/index/fearandgreed/graphdata"
+BROWSER_HEADERS = {
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+        "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36"
+    ),
+    "Referer": "https://edition.cnn.com/",
+    "Accept": "application/json, text/plain, */*",
+}
+
+
+def fetch_cnn_fear_greed_df(end_dt: datetime) -> tuple[pd.DataFrame | None, str]:
+    """CNN 공식 공포탐욕지수(Fear & Greed Index, 0~100) 일별 시계열을 조회합니다."""
+    try:
+        resp = requests.get(CNN_FEAR_GREED_URL, headers=BROWSER_HEADERS, timeout=15)
+        if resp.status_code != 200:
+            return None, "CNN_FG"
+        payload = resp.json()
+        hist = payload.get("fear_and_greed_historical", {}).get("data", [])
+        rows = []
+        for item in hist:
+            x_ms = item.get("x")
+            y_val = item.get("y")
+            if x_ms is None or y_val is None:
+                continue
+            dt = pd.to_datetime(x_ms, unit="ms").normalize()
+            rows.append((dt, float(y_val)))
+
+        fg_now = payload.get("fear_and_greed", {})
+        if fg_now.get("score") is not None and fg_now.get("timestamp"):
+            now_dt = pd.to_datetime(fg_now["timestamp"]).tz_localize(None).normalize()
+            rows.append((now_dt, float(fg_now["score"])))
+
+        if len(rows) < 5:
+            return None, "CNN_FG"
+
+        df = pd.DataFrame(rows, columns=["Date", "Close"]).set_index("Date")
+        df = df[~df.index.duplicated(keep="last")].sort_index()
+        df = df[df.index <= pd.Timestamp(end_dt.date())]
+        if len(df) < 5:
+            return None, "CNN_FG"
+        df["Open"] = df["Close"]
+        df["High"] = df["Close"]
+        df["Low"] = df["Close"]
+        df["Volume"] = 0.0
+        return df, "CNN F&G"
+    except Exception:
+        return None, "CNN_FG"
+
+
+def fetch_kospi_hv20_df(end_dt: datetime, lookback_days: int = LOOKBACK_DAYS) -> tuple[pd.DataFrame | None, str]:
+    """공식 VKOSPI 미제공 시 코스피(KS11) 20일 연환산 실현변동성(HV20, VKOSPI 대체)을 산출합니다."""
+    try:
+        start_date = (end_dt - timedelta(days=lookback_days + 45)).strftime("%Y-%m-%d")
+        end_date = end_dt.strftime("%Y-%m-%d")
+        ks = fdr.DataReader("KS11", start_date, end_date)
+        if ks is None or ks.empty or "Close" not in ks.columns:
+            return None, "KOSPI_HV20"
+        ks = ks.dropna(subset=["Close"]).sort_index()
+        log_ret = np.log(ks["Close"] / ks["Close"].shift(1))
+        hv20 = (log_ret.rolling(window=20).std() * np.sqrt(252) * 100.0).dropna()
+        if len(hv20) < 5:
+            return None, "KOSPI_HV20"
+        cutoff = pd.Timestamp((end_dt - timedelta(days=lookback_days)).date())
+        hv20 = hv20[hv20.index >= cutoff]
+        df = pd.DataFrame({"Close": hv20})
+        df["Open"] = df["Close"]
+        df["High"] = df["Close"]
+        df["Low"] = df["Close"]
+        df["Volume"] = 0.0
+        return df, "KOSPI HV20(대체)"
+    except Exception:
+        return None, "KOSPI_HV20"
+
+
+def classify_sentiment_badge(indicator_id: str, value: float) -> str | None:
+    """공포탐욕지수 및 VIX/VXN/VKOSPI 수치의 직관적인 구간 라벨을 반환합니다."""
+    if indicator_id == "fear_greed":
+        if value < 25:
+            return "극단적 공포"
+        if value < 45:
+            return "공포"
+        if value <= 55:
+            return "중립"
+        if value <= 75:
+            return "탐욕"
+        return "극단적 탐욕"
+    if indicator_id in ("vix", "vkospi"):
+        if value < 15:
+            return "안정 구간"
+        if value < 20:
+            return "보통 구간"
+        if value < 30:
+            return "경계 구간"
+        return "공포·고변동"
+    if indicator_id == "vxn":
+        if value < 20:
+            return "안정 구간"
+        if value < 25:
+            return "보통 구간"
+        if value < 35:
+            return "경계 구간"
+        return "공포·고변동"
+    return None
 
 
 def fetch_indicator_df(
@@ -15,6 +122,9 @@ def fetch_indicator_df(
     lookback_days: int = LOOKBACK_DAYS,
 ) -> tuple[pd.DataFrame | None, str]:
     """지정 심볼과 대체 심볼을 순차 조회하여 최근 1년 반(548일) 데이터를 반환합니다."""
+    if spec.symbol == "CNN_FG":
+        return fetch_cnn_fear_greed_df(end_dt)
+
     start_date = (end_dt - timedelta(days=lookback_days)).strftime("%Y-%m-%d")
     end_date = end_dt.strftime("%Y-%m-%d")
     candidates = (spec.symbol, *spec.fallback_symbols)
@@ -22,6 +132,8 @@ def fetch_indicator_df(
     last_sym = spec.symbol
     for cand in candidates:
         last_sym = cand
+        if cand == "KOSPI_HV20":
+            return fetch_kospi_hv20_df(end_dt, lookback_days=lookback_days)
         try:
             df = fdr.DataReader(cand, start_date, end_date)
             if df is not None and not df.empty and "Close" in df.columns:
@@ -127,7 +239,16 @@ def analyze_indicator_df(
 
         summary_md = f"- **{spec.name}**: " + " | ".join(parts)
     else:
-        summary_md = f"- **{spec.name}**: `{last_close:,.2f}`"
+        sentiment_badge = classify_sentiment_badge(spec.id, last_close)
+        if sentiment_badge:
+            trend_label = sentiment_badge
+            suffix = f" *(전일대비 `{change:+.2f}` · {sentiment_badge})*"
+            if spec.id == "vkospi" and "HV20" in used_symbol:
+                summary_md = f"- **{spec.name}** (`{used_symbol}`): `{last_close:,.2f}`{suffix}"
+            else:
+                summary_md = f"- **{spec.name}**: `{last_close:,.2f}`{suffix}"
+        else:
+            summary_md = f"- **{spec.name}**: `{last_close:,.2f}`"
 
     # 인터랙티브 웹 차트용 최근 120거래일 직렬화
     plot_df = work.tail(CHART_TAIL_DAYS).copy()
@@ -178,6 +299,10 @@ def analyze_indicator_df(
         "high_52w": round(high_52w, 3),
         "low_52w": round(low_52w, 3),
         "from_high_52w_pct": round(from_high_pct, 2),
+        "ref_lines": [
+            {"value": v, "label": lbl, "color": clr}
+            for v, lbl, clr in spec.ref_lines
+        ],
         "summary_markdown": summary_md,
         "chart_image": None,
         "series": series,

@@ -78,13 +78,14 @@ class IndicatorSpec:
     symbol: str
     fallback_symbols: tuple[str, ...]
     name: str
-    group: str  # "kr" | "us" | "macro"
+    group: str  # "kr" | "us" | "macro" | "sentiment"
     group_label: str
     chart_basename: str
     show_volume: bool
     ma_pair: tuple[int, int] | None
     chart_mode: str  # "candle" | "area"
     unit: str = ""
+    ref_lines: tuple[tuple[float, str, str], ...] = ()  # (value, label, hex_color)
 
 
 INDICATORS: tuple[IndicatorSpec, ...] = (
@@ -191,5 +192,61 @@ INDICATORS: tuple[IndicatorSpec, ...] = (
         ma_pair=None,
         chart_mode="area",
         unit="USD",
+    ),
+    IndicatorSpec(
+        id="fear_greed",
+        symbol="CNN_FG",
+        fallback_symbols=(),
+        name="공포탐욕지수 (CNN)",
+        group="sentiment",
+        group_label="공포탐욕 · 변동성(VIX)",
+        chart_basename="fear_greed_chart.png",
+        show_volume=False,
+        ma_pair=None,
+        chart_mode="area",
+        unit="점",
+        ref_lines=((25.0, "공포(25)", "#ff5252"), (75.0, "탐욕(75)", "#66bb6a")),
+    ),
+    IndicatorSpec(
+        id="vkospi",
+        symbol="^VKOSPI",
+        fallback_symbols=("KOSPI_HV20",),
+        name="코스피 변동성 (VKOSPI)",
+        group="sentiment",
+        group_label="공포탐욕 · 변동성(VIX)",
+        chart_basename="vkospi_chart.png",
+        show_volume=False,
+        ma_pair=None,
+        chart_mode="area",
+        unit="pt",
+        ref_lines=((20.0, "경계(20)", "#ffb74d"), (30.0, "공포(30)", "#ff5252")),
+    ),
+    IndicatorSpec(
+        id="vix",
+        symbol="^VIX",
+        fallback_symbols=("VIX",),
+        name="S&P 500 변동성 (VIX)",
+        group="sentiment",
+        group_label="공포탐욕 · 변동성(VIX)",
+        chart_basename="vix_chart.png",
+        show_volume=False,
+        ma_pair=None,
+        chart_mode="area",
+        unit="pt",
+        ref_lines=((20.0, "경계(20)", "#ffb74d"), (30.0, "공포(30)", "#ff5252")),
+    ),
+    IndicatorSpec(
+        id="vxn",
+        symbol="^VXN",
+        fallback_symbols=("VXN",),
+        name="나스닥100 변동성 (VXN)",
+        group="sentiment",
+        group_label="공포탐욕 · 변동성(VIX)",
+        chart_basename="vxn_chart.png",
+        show_volume=False,
+        ma_pair=None,
+        chart_mode="area",
+        unit="pt",
+        ref_lines=((25.0, "경계(25)", "#ffb74d"), (35.0, "공포(35)", "#ff5252")),
     ),
 )

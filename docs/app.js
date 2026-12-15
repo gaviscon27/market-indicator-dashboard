@@ -280,6 +280,7 @@
       { key: "kr", label: "🇰🇷 국내 지수 (20 · 60일선)" },
       { key: "us", label: "🇺🇸 미국 지수 (50 · 100일선)" },
       { key: "macro", label: "🌐 환율 · 금리 · 원자재" },
+      { key: "sentiment", label: "😱 공포탐욕 · 변동성 (VIX)" },
     ];
 
     container.innerHTML = groups
@@ -508,6 +509,15 @@
           maxY = Math.max(maxY, d.ma_long);
         }
       });
+      if (ind.id === "fear_greed") {
+        minY = Math.min(0, minY);
+        maxY = Math.max(100, maxY);
+      } else if (Array.isArray(ind.ref_lines) && ind.ref_lines.length) {
+        ind.ref_lines.forEach((rl) => {
+          minY = Math.min(minY, rl.value * 0.9);
+          maxY = Math.max(maxY, rl.value * 1.1);
+        });
+      }
       const span = maxY - minY || 1;
       minY -= span * 0.06;
       maxY += span * 0.06;
@@ -558,6 +568,25 @@
         grad.addColorStop(1, "rgba(79, 195, 247, 0.02)");
         ctx.fillStyle = grad;
         ctx.fill();
+
+        if (Array.isArray(ind.ref_lines) && ind.ref_lines.length) {
+          ind.ref_lines.forEach((rl) => {
+            const ry = yAt(rl.value);
+            ctx.save();
+            ctx.strokeStyle = rl.color || "#ffb74d";
+            ctx.setLineDash([5, 4]);
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            ctx.moveTo(pad.left, ry);
+            ctx.lineTo(w - pad.right, ry);
+            ctx.stroke();
+            ctx.setLineDash([]);
+            ctx.fillStyle = rl.color || "#ffb74d";
+            ctx.font = "bold 10.5px sans-serif";
+            ctx.fillText(rl.label, pad.left + 6, ry - 4);
+            ctx.restore();
+          });
+        }
       } else {
         const candleW = Math.max(2, Math.min(8, (plotW / series.length) * 0.65));
         series.forEach((d, i) => {

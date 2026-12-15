@@ -280,6 +280,13 @@ def render_indicator_chart(
 
     if spec.chart_mode == "area":
         y_bottom, y_top = axes[0].get_ylim()
+        if spec.id == "fear_greed":
+            y_bottom = min(0.0, y_bottom)
+            y_top = max(100.0, y_top)
+        elif spec.ref_lines:
+            ref_vals = [v for v, _, _ in spec.ref_lines]
+            y_bottom = min(y_bottom, min(ref_vals) * 0.85)
+            y_top = max(y_top, max(ref_vals) * 1.12)
         axes[0].fill_between(
             range(len(plot_df)),
             plot_df["Close"].values,
@@ -287,6 +294,16 @@ def render_indicator_chart(
             color="#4fc3f7",
             alpha=0.18,
         )
+        for ref_val, ref_label, ref_color in spec.ref_lines:
+            axes[0].axhline(ref_val, color=ref_color, linestyle="--", linewidth=1.1, alpha=0.85)
+            axes[0].text(
+                1,
+                ref_val + (y_top - y_bottom) * 0.018,
+                ref_label,
+                color=ref_color,
+                fontsize=8.8,
+                fontweight="bold",
+            )
         axes[0].set_ylim(y_bottom, y_top)
 
     if spec.ma_pair is not None:

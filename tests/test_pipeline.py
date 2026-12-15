@@ -20,7 +20,7 @@ from src.kiwoom_investor import (
     format_value_label,
     resolve_investor_business_date,
 )
-from src.market_fetcher import analyze_indicator_df
+from src.market_fetcher import analyze_indicator_df, classify_sentiment_badge
 from src.obsidian_builder import (
     MEMO_MARKER,
     build_obsidian_markdown,
@@ -178,4 +178,15 @@ def test_naver_public_investor_fallback(tmp_path: Path) -> None:
         saved = pd.read_csv(csv_path, encoding="utf-8-sig")
         assert len(saved) == 1
         assert int(saved.iloc[0]["foreign_net"]) == 4250
+
+
+def test_sentiment_and_vix_badges() -> None:
+    assert classify_sentiment_badge("fear_greed", 23.8) == "극단적 공포"
+    assert classify_sentiment_badge("fear_greed", 50.0) == "중립"
+    assert classify_sentiment_badge("fear_greed", 82.0) == "극단적 탐욕"
+    assert classify_sentiment_badge("vix", 13.5) == "안정 구간"
+    assert classify_sentiment_badge("vix", 23.7) == "경계 구간"
+    assert classify_sentiment_badge("vkospi", 34.0) == "공포·고변동"
+    assert classify_sentiment_badge("vxn", 31.7) == "경계 구간"
+
 
