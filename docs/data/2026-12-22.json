@@ -1,34 +1,34 @@
 {
   "date": "2026-12-22",
-  "updated_at": "2026-12-22 06:51 KST",
+  "updated_at": "2026-12-22 12:23 KST",
   "lookback_days": 548,
   "investor": {
     "available": true,
-    "business_date": "2026-12-21",
+    "business_date": "2026-12-22",
     "lookback_days": 548,
-    "status_note": "휴장/주말 감지 → 네이버 증권 공개 API 직전 영업일(2026-12-21) 기준 반영",
+    "status_note": "네이버 증권 공개 API 영업일(2026-12-22) 수급 자동 반영 완료",
     "foreign_ma4_signal": "4주선 하회 (약세)",
-    "summary_markdown": "- **Kospi주체별 순매수** (`2026-12-21`): 외인 `-4,757억원` (누적 `-186.9조원`) | 기관 `+1.3조원` | 개인 `-8,689억원`",
+    "summary_markdown": "- **Kospi주체별 순매수** (`2026-12-22`): 외인 `-7,212억원` (누적 `-187.6조원`) | 기관 `-1,383억원` | 개인 `+7,867억원`",
     "latest": {
-      "foreign": -4757.0,
-      "foreign_prev": -2675.0,
-      "inst": 13015.0,
-      "indiv": -8689.0,
+      "foreign": -7212.0,
+      "foreign_prev": -4757.0,
+      "inst": -1383.0,
+      "indiv": 7867.0,
       "pension": 0.0,
-      "foreign_label": "-4,757억원",
-      "foreign_prev_label": "-2,675억원",
-      "inst_label": "+1.3조원",
-      "indiv_label": "-8,689억원",
+      "foreign_label": "-7,212억원",
+      "foreign_prev_label": "-4,757억원",
+      "inst_label": "-1,383억원",
+      "indiv_label": "+7,867억원",
       "pension_label": "0억원"
     },
     "cumulative_18m": {
-      "foreign": -1869056.0,
-      "inst": 606644.0,
-      "indiv": 339845.0,
+      "foreign": -1876268.0,
+      "inst": 605261.0,
+      "indiv": 347712.0,
       "pension": 0.0,
-      "foreign_label": "-186.9조원",
-      "inst_label": "+60.7조원",
-      "indiv_label": "+34.0조원",
+      "foreign_label": "-187.6조원",
+      "inst_label": "+60.5조원",
+      "indiv_label": "+34.8조원",
       "pension_label": "0억원"
     },
     "weekly_series": [
@@ -709,11 +709,11 @@
       },
       {
         "date": "2026-12-25",
-        "foreign_week": -4757.0,
-        "foreign_cum": -1869056.0,
-        "foreign_ma4": -1823809.2,
-        "inst_cum": 606644.0,
-        "indiv_cum": 339845.0,
+        "foreign_week": -11969.0,
+        "foreign_cum": -1876268.0,
+        "foreign_ma4": -1825612.2,
+        "inst_cum": 605261.0,
+        "indiv_cum": 347712.0,
         "pension_cum": 0.0
       }
     ],
@@ -721,14 +721,14 @@
       {
         "id": "foreign_net",
         "title": "외인순매수 (주)",
-        "filename": "2026-12-21_foreign_net.png",
-        "rel_path": "charts/2026-12-22/2026-12-21_foreign_net.png"
+        "filename": "2026-12-22_foreign_net.png",
+        "rel_path": "charts/2026-12-22/2026-12-22_foreign_net.png"
       },
       {
         "id": "investor_all",
         "title": "주체별 순매수 (주)",
-        "filename": "2026-12-21_investor_all.png",
-        "rel_path": "charts/2026-12-22/2026-12-21_investor_all.png"
+        "filename": "2026-12-22_investor_all.png",
+        "rel_path": "charts/2026-12-22/2026-12-22_investor_all.png"
       }
     ]
   },
@@ -4429,7 +4429,7 @@
           "high": 25174.377,
           "low": 24881.688,
           "close": 25017.283,
-          "volume": 7879640000.0,
+          "volume": 7944042000.0,
           "ma_short": 24981.023,
           "ma_long": 25772.001
         }
@@ -6914,29 +6914,21 @@
       "show_volume": true,
       "unit": "원",
       "available": true,
-      "as_of": "2026-12-21",
-      "close": 1333.46,
-      "prev_close": 1338.8,
-      "change": -5.34,
-      "change_pct": -0.4,
+      "as_of": "2026-12-22",
+      "close": 1337.68,
+      "prev_close": 1342.4,
+      "change": -4.72,
+      "change_pct": -0.35,
       "ma_pair": null,
       "ma_values": {},
       "trend_label": null,
       "high_52w": 1587.7,
       "low_52w": 1308.56,
-      "from_high_52w_pct": -16.01,
+      "from_high_52w_pct": -15.75,
       "ref_lines": [],
-      "summary_markdown": "- **원달러환율**: `1,333.46`",
+      "summary_markdown": "- **원달러환율**: `1,337.68`",
       "chart_image": "charts/2026-12-22/2026-12-22_usdkrw_chart.png",
       "series": [
-        {
-          "date": "2026-07-06",
-          "open": 1528.3,
-          "high": 1531.56,
-          "low": 1509.86,
-          "close": 1528.76,
-          "volume": 0.0
-        },
         {
           "date": "2026-07-07",
           "open": 1521.05,
@@ -7883,10 +7875,18 @@
         },
         {
           "date": "2026-12-21",
-          "open": 1344.02,
-          "high": 1347.0,
-          "low": 1331.53,
-          "close": 1333.46,
+          "open": 1339.75,
+          "high": 1341.82,
+          "low": 1330.7,
+          "close": 1342.4,
+          "volume": 0.0
+        },
+        {
+          "date": "2026-12-22",
+          "open": 1332.31,
+          "high": 1340.28,
+          "low": 1331.67,
+          "close": 1337.68,
           "volume": 0.0
         }
       ]
@@ -8890,29 +8890,21 @@
       "show_volume": false,
       "unit": "USD",
       "available": true,
-      "as_of": "2026-12-21",
-      "close": 81.86,
-      "prev_close": 81.25,
-      "change": 0.61,
-      "change_pct": 0.75,
+      "as_of": "2026-12-22",
+      "close": 81.5,
+      "prev_close": 81.94,
+      "change": -0.44,
+      "change_pct": -0.54,
       "ma_pair": null,
       "ma_values": {},
       "trend_label": null,
       "high_52w": 119.48,
       "low_52w": 55.76,
-      "from_high_52w_pct": -31.49,
+      "from_high_52w_pct": -31.79,
       "ref_lines": [],
-      "summary_markdown": "- **WTI 원유**: `81.86`",
+      "summary_markdown": "- **WTI 원유**: `81.50`",
       "chart_image": "charts/2026-12-22/2026-12-22_wti_chart.png",
       "series": [
-        {
-          "date": "2026-07-02",
-          "open": 68.03,
-          "high": 68.8,
-          "low": 67.04,
-          "close": 68.69,
-          "volume": 183635.0
-        },
         {
           "date": "2026-07-06",
           "open": 68.68,
@@ -9855,15 +9847,23 @@
           "high": 82.15,
           "low": 80.36,
           "close": 81.25,
-          "volume": 78113.0
+          "volume": 56622.0
         },
         {
           "date": "2026-12-21",
-          "open": 81.26,
-          "high": 81.97,
-          "low": 80.19,
-          "close": 81.86,
-          "volume": 163855.0
+          "open": 81.58,
+          "high": 82.73,
+          "low": 81.01,
+          "close": 81.94,
+          "volume": 56622.0
+        },
+        {
+          "date": "2026-12-22",
+          "open": 81.79,
+          "high": 81.87,
+          "low": 81.25,
+          "close": 81.5,
+          "volume": 5690.0
         }
       ]
     },
@@ -10538,50 +10538,50 @@
         },
         {
           "date": "2026-10-26",
-          "open": 29.829,
-          "high": 29.829,
-          "low": 29.829,
-          "close": 29.829,
+          "open": 20.986,
+          "high": 20.986,
+          "low": 20.986,
+          "close": 20.986,
           "volume": 0.0
         },
         {
           "date": "2026-10-27",
-          "open": 32.886,
-          "high": 32.886,
-          "low": 32.886,
-          "close": 32.886,
+          "open": 31.2,
+          "high": 31.2,
+          "low": 31.2,
+          "close": 31.2,
           "volume": 0.0
         },
         {
           "date": "2026-10-28",
-          "open": 34.4,
-          "high": 34.4,
-          "low": 34.4,
-          "close": 34.4,
+          "open": 34.114,
+          "high": 34.114,
+          "low": 34.114,
+          "close": 34.114,
           "volume": 0.0
         },
         {
           "date": "2026-10-29",
-          "open": 30.767,
-          "high": 30.767,
-          "low": 30.767,
-          "close": 30.767,
+          "open": 30.339,
+          "high": 30.339,
+          "low": 30.339,
+          "close": 30.339,
           "volume": 0.0
         },
         {
           "date": "2026-10-30",
-          "open": 26.319,
-          "high": 26.319,
-          "low": 26.319,
-          "close": 26.319,
+          "open": 27.719,
+          "high": 27.719,
+          "low": 27.719,
+          "close": 27.719,
           "volume": 0.0
         },
         {
           "date": "2026-11-02",
-          "open": 19.392,
-          "high": 19.392,
-          "low": 19.392,
-          "close": 19.392,
+          "open": 19.535,
+          "high": 19.535,
+          "low": 19.535,
+          "close": 19.535,
           "volume": 0.0
         },
         {
@@ -10594,10 +10594,10 @@
         },
         {
           "date": "2026-11-04",
-          "open": 34.171,
-          "high": 34.171,
-          "low": 34.171,
-          "close": 34.171,
+          "open": 34.257,
+          "high": 34.257,
+          "low": 34.257,
+          "close": 34.257,
           "volume": 0.0
         },
         {
@@ -10618,34 +10618,34 @@
         },
         {
           "date": "2026-11-09",
-          "open": 31.514,
-          "high": 31.514,
-          "low": 31.514,
-          "close": 31.514,
+          "open": 31.6,
+          "high": 31.6,
+          "low": 31.6,
+          "close": 31.6,
           "volume": 0.0
         },
         {
           "date": "2026-11-10",
-          "open": 37.371,
-          "high": 37.371,
-          "low": 37.371,
-          "close": 37.371,
+          "open": 37.457,
+          "high": 37.457,
+          "low": 37.457,
+          "close": 37.457,
           "volume": 0.0
         },
         {
           "date": "2026-11-11",
-          "open": 35.943,
-          "high": 35.943,
-          "low": 35.943,
-          "close": 35.943,
+          "open": 36.0,
+          "high": 36.0,
+          "low": 36.0,
+          "close": 36.0,
           "volume": 0.0
         },
         {
           "date": "2026-11-12",
-          "open": 40.343,
-          "high": 40.343,
-          "low": 40.343,
-          "close": 40.343,
+          "open": 40.457,
+          "high": 40.457,
+          "low": 40.457,
+          "close": 40.457,
           "volume": 0.0
         },
         {
@@ -10658,34 +10658,34 @@
         },
         {
           "date": "2026-11-16",
-          "open": 31.067,
-          "high": 31.067,
-          "low": 31.067,
-          "close": 31.067,
+          "open": 31.096,
+          "high": 31.096,
+          "low": 31.096,
+          "close": 31.096,
           "volume": 0.0
         },
         {
           "date": "2026-11-17",
-          "open": 25.951,
-          "high": 25.951,
-          "low": 25.951,
-          "close": 25.951,
+          "open": 26.036,
+          "high": 26.036,
+          "low": 26.036,
+          "close": 26.036,
           "volume": 0.0
         },
         {
           "date": "2026-11-18",
-          "open": 29.886,
-          "high": 29.886,
-          "low": 29.886,
-          "close": 29.886,
+          "open": 30.029,
+          "high": 30.029,
+          "low": 30.029,
+          "close": 30.029,
           "volume": 0.0
         },
         {
           "date": "2026-11-19",
-          "open": 15.868,
-          "high": 15.868,
-          "low": 15.868,
-          "close": 15.868,
+          "open": 16.011,
+          "high": 16.011,
+          "low": 16.011,
+          "close": 16.011,
           "volume": 0.0
         },
         {
@@ -10698,26 +10698,26 @@
         },
         {
           "date": "2026-11-23",
-          "open": 14.881,
-          "high": 14.881,
-          "low": 14.881,
-          "close": 14.881,
+          "open": 14.938,
+          "high": 14.938,
+          "low": 14.938,
+          "close": 14.938,
           "volume": 0.0
         },
         {
           "date": "2026-11-24",
-          "open": 10.961,
-          "high": 10.961,
-          "low": 10.961,
-          "close": 10.961,
+          "open": 10.99,
+          "high": 10.99,
+          "low": 10.99,
+          "close": 10.99,
           "volume": 0.0
         },
         {
           "date": "2026-11-25",
-          "open": 20.914,
-          "high": 20.914,
-          "low": 20.914,
-          "close": 20.914,
+          "open": 20.886,
+          "high": 20.886,
+          "low": 20.886,
+          "close": 20.886,
           "volume": 0.0
         },
         {
@@ -10730,66 +10730,66 @@
         },
         {
           "date": "2026-11-27",
-          "open": 29.457,
-          "high": 29.457,
-          "low": 29.457,
-          "close": 29.457,
+          "open": 29.486,
+          "high": 29.486,
+          "low": 29.486,
+          "close": 29.486,
           "volume": 0.0
         },
         {
           "date": "2026-11-30",
-          "open": 30.029,
-          "high": 30.029,
-          "low": 30.029,
-          "close": 30.029,
+          "open": 30.114,
+          "high": 30.114,
+          "low": 30.114,
+          "close": 30.114,
           "volume": 0.0
         },
         {
           "date": "2026-12-01",
-          "open": 32.457,
-          "high": 32.457,
-          "low": 32.457,
-          "close": 32.457,
+          "open": 32.4,
+          "high": 32.4,
+          "low": 32.4,
+          "close": 32.4,
           "volume": 0.0
         },
         {
           "date": "2026-12-02",
-          "open": 43.2,
-          "high": 43.2,
-          "low": 43.2,
-          "close": 43.2,
+          "open": 43.171,
+          "high": 43.171,
+          "low": 43.171,
+          "close": 43.171,
           "volume": 0.0
         },
         {
           "date": "2026-12-03",
-          "open": 41.943,
-          "high": 41.943,
-          "low": 41.943,
-          "close": 41.943,
+          "open": 42.0,
+          "high": 42.0,
+          "low": 42.0,
+          "close": 42.0,
           "volume": 0.0
         },
         {
           "date": "2026-12-04",
-          "open": 33.657,
-          "high": 33.657,
-          "low": 33.657,
-          "close": 33.657,
+          "open": 33.714,
+          "high": 33.714,
+          "low": 33.714,
+          "close": 33.714,
           "volume": 0.0
         },
         {
           "date": "2026-12-07",
-          "open": 31.286,
-          "high": 31.286,
-          "low": 31.286,
-          "close": 31.286,
+          "open": 31.429,
+          "high": 31.429,
+          "low": 31.429,
+          "close": 31.429,
           "volume": 0.0
         },
         {
           "date": "2026-12-08",
-          "open": 29.286,
-          "high": 29.286,
-          "low": 29.286,
-          "close": 29.286,
+          "open": 29.314,
+          "high": 29.314,
+          "low": 29.314,
+          "close": 29.314,
           "volume": 0.0
         },
         {
@@ -10802,26 +10802,26 @@
         },
         {
           "date": "2026-12-10",
-          "open": 24.486,
-          "high": 24.486,
-          "low": 24.486,
-          "close": 24.486,
+          "open": 24.571,
+          "high": 24.571,
+          "low": 24.571,
+          "close": 24.571,
           "volume": 0.0
         },
         {
           "date": "2026-12-11",
-          "open": 27.8,
-          "high": 27.8,
-          "low": 27.8,
-          "close": 27.8,
+          "open": 27.886,
+          "high": 27.886,
+          "low": 27.886,
+          "close": 27.886,
           "volume": 0.0
         },
         {
           "date": "2026-12-14",
-          "open": 25.771,
-          "high": 25.771,
-          "low": 25.771,
-          "close": 25.771,
+          "open": 25.829,
+          "high": 25.829,
+          "low": 25.829,
+          "close": 25.829,
           "volume": 0.0
         },
         {
@@ -10834,18 +10834,18 @@
         },
         {
           "date": "2026-12-16",
-          "open": 28.2,
-          "high": 28.2,
-          "low": 28.2,
-          "close": 28.2,
+          "open": 28.257,
+          "high": 28.257,
+          "low": 28.257,
+          "close": 28.257,
           "volume": 0.0
         },
         {
           "date": "2026-12-17",
-          "open": 37.4,
-          "high": 37.4,
-          "low": 37.4,
-          "close": 37.4,
+          "open": 37.429,
+          "high": 37.429,
+          "low": 37.429,
+          "close": 37.429,
           "volume": 0.0
         },
         {
