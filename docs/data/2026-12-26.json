@@ -1,6 +1,6 @@
 {
   "date": "2026-12-26",
-  "updated_at": "2026-12-26 00:58 KST",
+  "updated_at": "2026-12-26 04:28 KST",
   "lookback_days": 548,
   "investor": {
     "available": true,
@@ -6915,18 +6915,18 @@
       "unit": "원",
       "available": true,
       "as_of": "2026-12-25",
-      "close": 1342.14,
+      "close": 1335.52,
       "prev_close": 1336.25,
-      "change": 5.89,
-      "change_pct": 0.44,
+      "change": -0.73,
+      "change_pct": -0.05,
       "ma_pair": null,
       "ma_values": {},
       "trend_label": null,
       "high_52w": 1587.7,
       "low_52w": 1308.56,
-      "from_high_52w_pct": -15.47,
+      "from_high_52w_pct": -15.88,
       "ref_lines": [],
-      "summary_markdown": "- **원달러환율**: `1,342.14`",
+      "summary_markdown": "- **원달러환율**: `1,335.52`",
       "chart_image": "charts/2026-12-26/2026-12-26_usdkrw_chart.png",
       "series": [
         {
@@ -7884,9 +7884,9 @@
         {
           "date": "2026-12-25",
           "open": 1332.98,
-          "high": 1342.17,
+          "high": 1342.3,
           "low": 1332.45,
-          "close": 1342.14,
+          "close": 1335.52,
           "volume": 0.0
         }
       ]
