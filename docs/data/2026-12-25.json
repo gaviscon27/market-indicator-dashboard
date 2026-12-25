@@ -1,6 +1,6 @@
 {
   "date": "2026-12-25",
-  "updated_at": "2026-12-25 04:41 KST",
+  "updated_at": "2026-12-25 11:39 KST",
   "lookback_days": 548,
   "investor": {
     "available": true,
@@ -4429,7 +4429,7 @@
           "high": 25258.414,
           "low": 25108.719,
           "close": 25187.15,
-          "volume": 6027579000.0,
+          "volume": 6177668000.0,
           "ma_short": 24857.401,
           "ma_long": 25742.895
         }
@@ -6914,29 +6914,21 @@
       "show_volume": true,
       "unit": "원",
       "available": true,
-      "as_of": "2026-12-24",
-      "close": 1333.64,
-      "prev_close": 1336.33,
-      "change": -2.69,
-      "change_pct": -0.2,
+      "as_of": "2026-12-25",
+      "close": 1333.02,
+      "prev_close": 1336.25,
+      "change": -3.23,
+      "change_pct": -0.24,
       "ma_pair": null,
       "ma_values": {},
       "trend_label": null,
       "high_52w": 1587.7,
       "low_52w": 1308.56,
-      "from_high_52w_pct": -16.0,
+      "from_high_52w_pct": -16.04,
       "ref_lines": [],
-      "summary_markdown": "- **원달러환율**: `1,333.64`",
+      "summary_markdown": "- **원달러환율**: `1,333.02`",
       "chart_image": "charts/2026-12-25/2026-12-25_usdkrw_chart.png",
       "series": [
-        {
-          "date": "2026-07-09",
-          "open": 1507.1,
-          "high": 1512.72,
-          "low": 1499.15,
-          "close": 1505.91,
-          "volume": 0.0
-        },
         {
           "date": "2026-07-12",
           "open": 1498.05,
@@ -7883,10 +7875,18 @@
         },
         {
           "date": "2026-12-24",
-          "open": 1336.9,
-          "high": 1339.4,
-          "low": 1329.88,
-          "close": 1333.64,
+          "open": 1336.12,
+          "high": 1337.51,
+          "low": 1331.33,
+          "close": 1336.25,
+          "volume": 0.0
+        },
+        {
+          "date": "2026-12-25",
+          "open": 1332.98,
+          "high": 1334.24,
+          "low": 1332.45,
+          "close": 1333.02,
           "volume": 0.0
         }
       ]
@@ -7903,16 +7903,16 @@
       "unit": "%",
       "available": true,
       "as_of": "2026-12-24",
-      "close": 5.03,
+      "close": 5.028,
       "prev_close": 5.028,
-      "change": 0.002,
-      "change_pct": 0.04,
+      "change": 0.0,
+      "change_pct": 0.0,
       "ma_pair": null,
       "ma_values": {},
       "trend_label": null,
       "high_52w": 5.364,
       "low_52w": 3.956,
-      "from_high_52w_pct": -6.23,
+      "from_high_52w_pct": -6.26,
       "ref_lines": [],
       "summary_markdown": "- **미국10년물국채금리**: `5.03`",
       "chart_image": "charts/2026-12-25/2026-12-25_us10yt_chart.png",
@@ -8874,7 +8874,7 @@
           "open": 5.028,
           "high": 5.036,
           "low": 5.018,
-          "close": 5.03,
+          "close": 5.028,
           "volume": 0.0
         }
       ]
@@ -9855,7 +9855,7 @@
           "high": 84.49,
           "low": 80.63,
           "close": 81.29,
-          "volume": 211754.0
+          "volume": 190959.0
         },
         {
           "date": "2026-12-24",
