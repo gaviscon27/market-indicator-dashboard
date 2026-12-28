@@ -1,12 +1,12 @@
 {
   "date": "2026-12-29",
-  "updated_at": "2026-12-29 04:25 KST",
+  "updated_at": "2026-12-29 08:32 KST",
   "lookback_days": 548,
   "investor": {
     "available": true,
     "business_date": "2026-12-28",
     "lookback_days": 548,
-    "status_note": "휴장/주말 감지 → 네이버 증권 공개 API 직전 영업일(2026-12-28) 기준 반영",
+    "status_note": "누적 CSV 마지막 영업일(2026-12-28) 기준 표시",
     "foreign_ma4_signal": "4주선 하회 (약세)",
     "summary_markdown": "- **Kospi주체별 순매수** (`2026-12-28`): 외인 `+5,294억원` (누적 `-186.3조원`) | 기관 `+1.7조원` | 개인 `-2.2조원`",
     "latest": {
@@ -3213,24 +3213,24 @@
       "unit": "pt",
       "available": true,
       "as_of": "2026-12-28",
-      "close": 25079.398,
+      "close": 25090.631,
       "prev_close": 25187.15,
-      "change": -107.752,
-      "change_pct": -0.43,
+      "change": -96.52,
+      "change_pct": -0.38,
       "ma_pair": [
         50,
         100
       ],
       "ma_values": {
-        "50": 24824.73,
-        "100": 25730.05
+        "50": 24824.95,
+        "100": 25730.17
       },
       "trend_label": "이평 역배열",
       "high_52w": 27722.75,
       "low_52w": 20690.25,
-      "from_high_52w_pct": -9.53,
+      "from_high_52w_pct": -9.49,
       "ref_lines": [],
-      "summary_markdown": "- **나스닥**: 종가 `25,079.40` | 50일선 `24,824.73` | 100일선 `25,730.05`",
+      "summary_markdown": "- **나스닥**: 종가 `25,090.63` | 50일선 `24,824.95` | 100일선 `25,730.17`",
       "chart_image": "charts/2026-12-29/2026-12-29_nasdaq_chart.png",
       "series": [
         {
@@ -4426,12 +4426,12 @@
         {
           "date": "2026-12-28",
           "open": 25031.822,
-          "high": 25081.014,
+          "high": 25107.078,
           "low": 24879.4,
-          "close": 25079.398,
-          "volume": 5205596000.0,
-          "ma_short": 24824.729,
-          "ma_long": 25730.054
+          "close": 25090.631,
+          "volume": 7277242000.0,
+          "ma_short": 24824.953,
+          "ma_long": 25730.166
         }
       ]
     },
@@ -4447,16 +4447,16 @@
       "unit": "pt",
       "available": true,
       "as_of": "2026-12-28",
-      "close": 7419.33,
+      "close": 7418.97,
       "prev_close": 7430.93,
-      "change": -11.6,
+      "change": -11.96,
       "change_pct": -0.16,
       "ma_pair": [
         50,
         100
       ],
       "ma_values": {
-        "50": 7399.2,
+        "50": 7399.19,
         "100": 7553.31
       },
       "trend_label": "이평 역배열",
@@ -4464,7 +4464,7 @@
       "low_52w": 6316.91,
       "from_high_52w_pct": -5.42,
       "ref_lines": [],
-      "summary_markdown": "- **S&P 500**: 종가 `7,419.33` | 50일선 `7,399.20` | 100일선 `7,553.31`",
+      "summary_markdown": "- **S&P 500**: 종가 `7,418.97` | 50일선 `7,399.19` | 100일선 `7,553.31`",
       "chart_image": "charts/2026-12-29/2026-12-29_sp500_chart.png",
       "series": [
         {
@@ -5660,12 +5660,12 @@
         {
           "date": "2026-12-28",
           "open": 7395.0,
-          "high": 7419.83,
+          "high": 7422.55,
           "low": 7379.1,
-          "close": 7419.33,
-          "volume": 975265669.0,
-          "ma_short": 7399.197,
-          "ma_long": 7553.312
+          "close": 7418.97,
+          "volume": 1866570000.0,
+          "ma_short": 7399.189,
+          "ma_long": 7553.308
         }
       ]
     },
@@ -5681,24 +5681,24 @@
       "unit": "pt",
       "available": true,
       "as_of": "2026-12-28",
-      "close": 2690.582,
+      "close": 2692.192,
       "prev_close": 2701.4,
-      "change": -10.818,
-      "change_pct": -0.4,
+      "change": -9.208,
+      "change_pct": -0.34,
       "ma_pair": [
         50,
         100
       ],
       "ma_values": {
-        "50": 2737.61,
-        "100": 2825.36
+        "50": 2737.64,
+        "100": 2825.38
       },
       "trend_label": "역배열 하단",
       "high_52w": 3069.71,
       "low_52w": 2404.99,
-      "from_high_52w_pct": -12.35,
+      "from_high_52w_pct": -12.3,
       "ref_lines": [],
-      "summary_markdown": "- **러셀2000**: 종가 `2,690.58` | 50일선 `2,737.61` | 100일선 `2,825.36`",
+      "summary_markdown": "- **러셀2000**: 종가 `2,692.19` | 50일선 `2,737.64` | 100일선 `2,825.38`",
       "chart_image": "charts/2026-12-29/2026-12-29_russell2000_chart.png",
       "series": [
         {
@@ -6895,11 +6895,11 @@
           "date": "2026-12-28",
           "open": 2693.13,
           "high": 2701.605,
-          "low": 2687.795,
-          "close": 2690.582,
+          "low": 2686.8,
+          "close": 2692.192,
           "volume": 0.0,
-          "ma_short": 2737.607,
-          "ma_long": 2825.361
+          "ma_short": 2737.639,
+          "ma_long": 2825.377
         }
       ]
     },
@@ -6915,18 +6915,18 @@
       "unit": "원",
       "available": true,
       "as_of": "2026-12-28",
-      "close": 1337.58,
+      "close": 1337.94,
       "prev_close": 1336.25,
-      "change": 1.33,
-      "change_pct": 0.1,
+      "change": 1.69,
+      "change_pct": 0.13,
       "ma_pair": null,
       "ma_values": {},
       "trend_label": null,
       "high_52w": 1587.7,
       "low_52w": 1308.56,
-      "from_high_52w_pct": -15.75,
+      "from_high_52w_pct": -15.73,
       "ref_lines": [],
-      "summary_markdown": "- **원달러환율**: `1,337.58`",
+      "summary_markdown": "- **원달러환율**: `1,337.94`",
       "chart_image": "charts/2026-12-29/2026-12-29_usdkrw_chart.png",
       "series": [
         {
@@ -7883,10 +7883,10 @@
         },
         {
           "date": "2026-12-28",
-          "open": 1332.78,
-          "high": 1341.3,
-          "low": 1332.45,
-          "close": 1337.58,
+          "open": 1338.22,
+          "high": 1338.81,
+          "low": 1337.91,
+          "close": 1337.94,
           "volume": 0.0
         }
       ]
@@ -7903,18 +7903,18 @@
       "unit": "%",
       "available": true,
       "as_of": "2026-12-28",
-      "close": 5.032,
+      "close": 5.036,
       "prev_close": 5.028,
-      "change": 0.004,
-      "change_pct": 0.08,
+      "change": 0.008,
+      "change_pct": 0.16,
       "ma_pair": null,
       "ma_values": {},
       "trend_label": null,
       "high_52w": 5.364,
       "low_52w": 3.956,
-      "from_high_52w_pct": -6.19,
+      "from_high_52w_pct": -6.11,
       "ref_lines": [],
-      "summary_markdown": "- **미국10년물국채금리**: `5.03`",
+      "summary_markdown": "- **미국10년물국채금리**: `5.04`",
       "chart_image": "charts/2026-12-29/2026-12-29_us10yt_chart.png",
       "series": [
         {
@@ -8874,7 +8874,7 @@
           "open": 5.024,
           "high": 5.05,
           "low": 5.009,
-          "close": 5.032,
+          "close": 5.036,
           "volume": 0.0
         }
       ]
@@ -8891,18 +8891,18 @@
       "unit": "USD",
       "available": true,
       "as_of": "2026-12-28",
-      "close": 79.89,
+      "close": 80.14,
       "prev_close": 80.93,
-      "change": -1.04,
-      "change_pct": -1.29,
+      "change": -0.79,
+      "change_pct": -0.98,
       "ma_pair": null,
       "ma_values": {},
       "trend_label": null,
       "high_52w": 119.48,
       "low_52w": 55.76,
-      "from_high_52w_pct": -33.14,
+      "from_high_52w_pct": -32.93,
       "ref_lines": [],
-      "summary_markdown": "- **WTI 원유**: `79.89`",
+      "summary_markdown": "- **WTI 원유**: `80.14`",
       "chart_image": "charts/2026-12-29/2026-12-29_wti_chart.png",
       "series": [
         {
@@ -9859,11 +9859,11 @@
         },
         {
           "date": "2026-12-28",
-          "open": 80.93,
-          "high": 82.18,
-          "low": 79.35,
-          "close": 79.89,
-          "volume": 120040.0
+          "open": 80.12,
+          "high": 80.17,
+          "low": 80.03,
+          "close": 80.14,
+          "volume": 247.0
         }
       ]
     },
@@ -11877,16 +11877,16 @@
       "unit": "pt",
       "available": true,
       "as_of": "2026-12-28",
-      "close": 15.83,
+      "close": 15.43,
       "prev_close": 14.82,
-      "change": 1.01,
-      "change_pct": 6.82,
+      "change": 0.61,
+      "change_pct": 4.12,
       "ma_pair": null,
       "ma_values": {},
       "trend_label": "보통 구간",
       "high_52w": 40.03,
       "low_52w": 13.8,
-      "from_high_52w_pct": -60.45,
+      "from_high_52w_pct": -61.45,
       "ref_lines": [
         {
           "value": 20.0,
@@ -11899,7 +11899,7 @@
           "color": "#ff5252"
         }
       ],
-      "summary_markdown": "- **S&P 500 변동성 (VIX)**: `15.83` *(전일대비 `+1.01` · 보통 구간)*",
+      "summary_markdown": "- **S&P 500 변동성 (VIX)**: `15.43` *(전일대비 `+0.61` · 보통 구간)*",
       "chart_image": "charts/2026-12-29/2026-12-29_vix_chart.png",
       "series": [
         {
@@ -12858,8 +12858,8 @@
           "date": "2026-12-28",
           "open": 17.14,
           "high": 17.29,
-          "low": 15.64,
-          "close": 15.83,
+          "low": 15.42,
+          "close": 15.43,
           "volume": 0.0
         }
       ]
@@ -12876,16 +12876,16 @@
       "unit": "pt",
       "available": true,
       "as_of": "2026-12-28",
-      "close": 21.44,
+      "close": 21.02,
       "prev_close": 20.14,
-      "change": 1.3,
-      "change_pct": 6.45,
+      "change": 0.88,
+      "change_pct": 4.37,
       "ma_pair": null,
       "ma_values": {},
       "trend_label": "보통 구간",
       "high_52w": 48.74,
       "low_52w": 17.29,
-      "from_high_52w_pct": -56.01,
+      "from_high_52w_pct": -56.87,
       "ref_lines": [
         {
           "value": 25.0,
@@ -12898,7 +12898,7 @@
           "color": "#ff5252"
         }
       ],
-      "summary_markdown": "- **나스닥100 변동성 (VXN)**: `21.44` *(전일대비 `+1.30` · 보통 구간)*",
+      "summary_markdown": "- **나스닥100 변동성 (VXN)**: `21.02` *(전일대비 `+0.88` · 보통 구간)*",
       "chart_image": "charts/2026-12-29/2026-12-29_vxn_chart.png",
       "series": [
         {
@@ -13857,8 +13857,8 @@
           "date": "2026-12-28",
           "open": 22.79,
           "high": 23.08,
-          "low": 21.36,
-          "close": 21.44,
+          "low": 21.02,
+          "close": 21.02,
           "volume": 0.0
         }
       ]
