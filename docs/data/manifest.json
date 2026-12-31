@@ -1,6 +1,7 @@
 {
-  "updated_at": "2026-12-31 12:55 KST",
+  "updated_at": "2027-01-01 00:18 KST",
   "dates": [
+    "2027-01-01",
     "2026-12-31",
     "2026-12-30",
     "2026-12-29",
@@ -20,10 +21,10 @@
     "2026-12-11",
     "2026-12-10"
   ],
-  "latest": "2026-12-31",
+  "latest": "2027-01-01",
   "latest_summary": {
-    "date": "2026-12-31",
-    "updated_at": "2026-12-31 12:55 KST",
+    "date": "2027-01-01",
+    "updated_at": "2027-01-01 00:18 KST",
     "investor_business_date": "2026-12-30"
   },
   "public_base_url": "https://gaviscon27.github.io/market-indicator-dashboard"
