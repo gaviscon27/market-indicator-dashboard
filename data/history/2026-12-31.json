@@ -1,6 +1,6 @@
 {
   "date": "2026-12-31",
-  "updated_at": "2026-12-31 11:49 KST",
+  "updated_at": "2026-12-31 12:55 KST",
   "lookback_days": 548,
   "investor": {
     "available": true,
@@ -6915,18 +6915,18 @@
       "unit": "원",
       "available": true,
       "as_of": "2026-12-31",
-      "close": 1331.0,
+      "close": 1329.14,
       "prev_close": 1330.55,
-      "change": 0.45,
-      "change_pct": 0.03,
+      "change": -1.41,
+      "change_pct": -0.11,
       "ma_pair": null,
       "ma_values": {},
       "trend_label": null,
       "high_52w": 1587.7,
       "low_52w": 1308.56,
-      "from_high_52w_pct": -16.17,
+      "from_high_52w_pct": -16.29,
       "ref_lines": [],
-      "summary_markdown": "- **원달러환율**: `1,331.00`",
+      "summary_markdown": "- **원달러환율**: `1,329.14`",
       "chart_image": "charts/2026-12-31/2026-12-31_usdkrw_chart.png",
       "series": [
         {
@@ -7885,8 +7885,8 @@
           "date": "2026-12-31",
           "open": 1334.78,
           "high": 1335.52,
-          "low": 1329.91,
-          "close": 1331.0,
+          "low": 1327.71,
+          "close": 1329.14,
           "volume": 0.0
         }
       ]
@@ -8891,18 +8891,18 @@
       "unit": "USD",
       "available": true,
       "as_of": "2026-12-31",
-      "close": 78.49,
+      "close": 78.88,
       "prev_close": 76.36,
-      "change": 2.13,
-      "change_pct": 2.79,
+      "change": 2.52,
+      "change_pct": 3.3,
       "ma_pair": null,
       "ma_values": {},
       "trend_label": null,
       "high_52w": 119.48,
       "low_52w": 0.0,
-      "from_high_52w_pct": -34.31,
+      "from_high_52w_pct": -33.98,
       "ref_lines": [],
-      "summary_markdown": "- **WTI 원유**: `78.49`",
+      "summary_markdown": "- **WTI 원유**: `78.88`",
       "chart_image": "charts/2026-12-31/2026-12-31_wti_chart.png",
       "series": [
         {
@@ -9862,7 +9862,7 @@
           "open": 0.0,
           "high": 0.0,
           "low": 0.0,
-          "close": 78.49,
+          "close": 78.88,
           "volume": 0.0
         }
       ]
